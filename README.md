@@ -71,7 +71,7 @@ fb0e4962cc877d919e2c7a184002d610f787bf472e9f2ed15734f49a7d74bb87  ESP8266-Flashe
 ### Windows
 
 1. Download and double-click `ESP8266-Flasher-Portable.exe`.
-2. Connect the ESP8266 board over USB (install the CP210x / CH340 USB-serial driver once if Windows does not show the port).
+2. Connect the ESP8266 board over USB. If Windows does not show the port, double-click [`drivers\install-drivers.bat`](drivers/install-drivers.bat) to install both **CP210x** and **CH340** drivers automatically (see [drivers/README.md](drivers/README.md)).
 3. Select a **project folder** (PlatformIO or Arduino sketch) **or** click **Select BIN File** and pick a `.bin` image.
 4. Pick the serial port, leave baud on **Auto**, and click **FLASH** (or **ERASE FLASH** to wipe the chip).
 
@@ -88,6 +88,8 @@ chmod +x ESP8266-Flasher install.sh
 
 Optional: run `./install.sh` once to install the udev rule, dialout group access and application-menu entry. Full guide: **[linux/README.md](linux/README.md)**
 
+> **No serial port?** Both Linux drivers ship with the kernel - from a clone of this repository run `sudo ./drivers/install-drivers.sh` to load the `ch341` + `cp210x` modules, install udev rules and add your user to `dialout`. See [drivers/README.md](drivers/README.md).
+
 ### Android
 
 1. Install `ESP8266-Flasher.apk` on an Android 5.0+ phone that supports USB-OTG.
@@ -95,6 +97,36 @@ Optional: run `./install.sh` once to install the udev rule, dialout group access
 3. Pick **Full Program (.bin)** (single merged image) or **Firmware + LittleFS** (separate images), select the USB device, and tap **FLASH**. Tap **ERASE FULL FLASH** to wipe the chip.
 
 Full guide: **[android/README.md](android/README.md)**
+
+---
+
+## USB-serial drivers (CH340 + CP210x)
+
+If the board's COM / serial port does not appear, run the one-click installer - it handles **both** common ESP8266 USB-UART chips automatically, so you do not need to know which one your board uses.
+
+| Platform | Command | What it does |
+|---|---|---|
+| **Windows** 10 (1803+) / 11 | double-click [`drivers\install-drivers.bat`](drivers/install-drivers.bat) | Self-elevates, downloads the official WCH CH340/CH341 and Silicon Labs CP210x drivers, verifies their signatures and installs both silently with `pnputil`. |
+| **Linux** | `sudo ./drivers/install-drivers.sh` | Loads the built-in `ch341` + `cp210x` kernel modules, installs udev rules, adds you to `dialout` and reloads udev. |
+| **Android** | nothing to install | USB-OTG serial support (`UsbSerial`) is already built into the app. |
+
+Windows quick run from a terminal (from the repository root):
+
+```bat
+drivers\install-drivers.bat
+```
+
+Linux quick run from a clone of this repository:
+
+```bash
+chmod +x drivers/install-drivers.sh
+sudo ./drivers/install-drivers.sh
+```
+
+> **Windows:** no reboot is normally needed - just unplug and reconnect the board, then press Refresh in ESP8266 Flasher.  
+> **Linux:** log out and log back in (or run `newgrp dialout`) if the script added you to the group, then replug the board.
+
+Full guide, manual download links, verification commands and troubleshooting: **[drivers/README.md](drivers/README.md)**.
 
 ---
 
@@ -119,6 +151,7 @@ A merged ESP8266 image (firmware + LittleFS in one `.bin`, normally written at `
 | Full chip erase to blank `0xFF` | Yes | Yes | Yes |
 | Auto baud with fallback | Yes | Yes | Yes |
 | USB-OTG support | — | — | Yes |
+| CH340 + CP210x driver helper | `install-drivers.bat` | `install-drivers.sh` | Built-in |
 | Light / dark theme, log view | Yes | Yes | Yes |
 
 Supported targets: **ESP8266 / ESP8285** only (ESP32 is not supported).
@@ -147,6 +180,10 @@ ESP8266-Flasher/
 │   ├── res/               Android resources and icons
 │   ├── test/              JVM protocol self-test + ESP8266 simulator
 │   └── tools/             Launcher icon generator
+├── drivers/
+│   ├── README.md          driver installation, verification & troubleshooting
+│   ├── install-drivers.bat  Windows one-click installer (CH340 + CP210x)
+│   └── install-drivers.sh   Linux module + udev + permission setup
 ├── screenshots/           UI screenshots
 ├── LICENSE                MIT License
 └── README.md
