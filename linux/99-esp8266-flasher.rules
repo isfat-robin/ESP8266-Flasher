@@ -1,0 +1,29 @@
+# ESP8266-Flasher udev rules for common USB-serial adapters
+# Install: sudo cp 99-esp8266-flasher.rules /etc/udev/rules.d/
+#          sudo udevadm control --reload-rules && sudo udevadm trigger
+# Then unplug and replug the board.
+#
+# Grants the logged-in desktop user access (uaccess ACL) and world read/write
+# fallback (MODE="0666"), adds the dialout group, keeps ModemManager from
+# grabbing the port, and creates a stable /dev/esp8266-<tty> symlink.
+
+# WCH CH340 / CH341 / CH343 / CH9102
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="7523", ENV{ID_MM_DEVICE_IGNORE}="1", MODE="0666", GROUP="dialout", TAG+="uaccess", SYMLINK+="esp8266-%n"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="5523", ENV{ID_MM_DEVICE_IGNORE}="1", MODE="0666", GROUP="dialout", TAG+="uaccess", SYMLINK+="esp8266-%n"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="55d3", ENV{ID_MM_DEVICE_IGNORE}="1", MODE="0666", GROUP="dialout", TAG+="uaccess", SYMLINK+="esp8266-%n"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="55d4", ENV{ID_MM_DEVICE_IGNORE}="1", MODE="0666", GROUP="dialout", TAG+="uaccess", SYMLINK+="esp8266-%n"
+
+# Silicon Labs CP210x
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", ENV{ID_MM_DEVICE_IGNORE}="1", MODE="0666", GROUP="dialout", TAG+="uaccess", SYMLINK+="esp8266-%n"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea70", ENV{ID_MM_DEVICE_IGNORE}="1", MODE="0666", GROUP="dialout", TAG+="uaccess", SYMLINK+="esp8266-%n"
+
+# FTDI FT232R / FT231X / FT2232
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", ENV{ID_MM_DEVICE_IGNORE}="1", MODE="0666", GROUP="dialout", TAG+="uaccess", SYMLINK+="esp8266-%n"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6015", ENV{ID_MM_DEVICE_IGNORE}="1", MODE="0666", GROUP="dialout", TAG+="uaccess", SYMLINK+="esp8266-%n"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6010", ENV{ID_MM_DEVICE_IGNORE}="1", MODE="0666", GROUP="dialout", TAG+="uaccess", SYMLINK+="esp8266-%n"
+
+# Prolific PL2303
+SUBSYSTEM=="tty", ATTRS{idVendor}=="067b", ATTRS{idProduct}=="2303", ENV{ID_MM_DEVICE_IGNORE}="1", MODE="0666", GROUP="dialout", TAG+="uaccess", SYMLINK+="esp8266-%n"
+
+# Espressif USB serial/JTAG (ESP32-C3/S3 etc., harmless for ESP8266 boards)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="303a", ATTRS{idProduct}=="1001", ENV{ID_MM_DEVICE_IGNORE}="1", MODE="0666", GROUP="dialout", TAG+="uaccess", SYMLINK+="esp8266-%n"

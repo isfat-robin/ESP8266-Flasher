@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=ESP8266 Flasher
+GenericName=ESP8266 Firmware Flasher
+Comment=Build PlatformIO ESP8266 projects and flash firmware / LittleFS over USB
+Exec=bash -lc 'exec "$HOME/.local/share/ESP8266-Flasher/ESP8266-Flasher"'
+Icon=esp8266-flasher
+Terminal=false
+Categories=Development;Utility;Electronics;
+StartupNotify=true
+StartupWMClass=ESP8266-Flasher

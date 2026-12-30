@@ -1,0 +1,29 @@
+# Runtime / local files (not tracked)
+
+__pycache__/
+*.py[cod]
+*.pyo
+settings.json
+
+# Downloaded release bundles / bundled toolchains
+runtime/
+*.exe
+*.apk
+*.tar.gz
+*.zip
+
+# Signing keys and local build output
+keystore/
+*.jks
+*.keystore
+*.p12
+build/
+dist/
+*.log
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

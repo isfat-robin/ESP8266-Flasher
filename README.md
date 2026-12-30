@@ -1,0 +1,142 @@
+# ESP8266-Flasher
+
+Cross-platform ESP8266 / ESP8285 flashing toolkit — **Windows, Linux and Android** — by **Isfat Robin**.
+
+- **Windows & Linux:** build + flash PlatformIO ESP8266 projects and plain Arduino sketches, or flash pre-built `.bin` files, with one-click **Full Program** flashing and **ERASE FLASH**.
+- **Android:** USB-OTG flasher for pre-built firmware, filesystem, merged full-program `.bin` files, and full chip erase — no PC needed.
+- All desktop builds work offline with the bundled PlatformIO toolchain and esptool.
+
+> **বাংলা সংক্ষিপ্ত:** ESP8266 / ESP8285 বোর্ড ফ্ল্যাশ করার জন্য Windows, Linux ও Android অ্যাপ। Windows/Linux ভার্সনে প্রজেক্ট ফোল্ডার বিল্ড+ফ্ল্যাশ বা `.bin` ফাইল ফ্ল্যাশ করা যায়; Android অ্যাপে USB-OTG দিয়ে রেডি `.bin` ফ্ল্যাশ করা যায়। ডাউনলোডের জন্য নিচের টেবিল বা [Releases](https://github.com/isfat-robin/ESP8266-Flasher/releases) পেজ দেখুন।
+
+---
+
+## Screenshots
+
+| Project folder mode (Windows) | Single BIN / full image (Windows) |
+|---|---|
+| ![Windows project mode](screenshots/windows-project.png) | ![Windows single BIN mode](screenshots/windows-fullbin.png) |
+
+---
+
+## Download
+
+Grab the latest builds from the **[Releases page](https://github.com/isfat-robin/ESP8266-Flasher/releases/latest)**:
+
+| Platform | File | Version | Size | Notes |
+|---|---|---|---|---|
+| **Windows** | [`ESP8266-Flasher-Portable.exe`](https://github.com/isfat-robin/ESP8266-Flasher/releases/latest/download/ESP8266-Flasher-Portable.exe) | 1.1.0 | 149.5 MB | Self-contained single file. No Python / PlatformIO install needed. |
+| **Linux x86_64** | [`ESP8266-Flasher-Linux-x86_64.tar.gz`](https://github.com/isfat-robin/ESP8266-Flasher/releases/latest/download/ESP8266-Flasher-Linux-x86_64.tar.gz) | 1.1.0 | 280.5 MB | Contains the executable + bundled offline runtime. |
+| **Android** | [`ESP8266-Flasher.apk`](https://github.com/isfat-robin/ESP8266-Flasher/releases/latest/download/ESP8266-Flasher.apk) | 1.1.0 | 406 KB | Android 5.0+, USB-OTG host mode required. |
+
+### SHA-256 checksums (v1.1.0)
+
+```text
+9f8dcac833b37d5767ff3ea3be0437f2fa2e3b6c6cf42fd6c3c9acd9e50f1dbc  ESP8266-Flasher-Portable.exe
+1ad6a29d620de4c40c1c437507bb72928f97d5047f1e91184335fdbf749da306  ESP8266-Flasher-Linux-x86_64.tar.gz
+fb0e4962cc877d919e2c7a184002d610f787bf472e9f2ed15734f49a7d74bb87  ESP8266-Flasher.apk
+```
+
+---
+
+## Quick start
+
+### Windows
+
+1. Download and double-click `ESP8266-Flasher-Portable.exe`.
+2. Connect the ESP8266 board over USB (install the CP210x / CH340 USB-serial driver once if Windows does not show the port).
+3. Select a **project folder** (PlatformIO or Arduino sketch) **or** click **Select BIN File** and pick a `.bin` image.
+4. Pick the serial port, leave baud on **Auto**, and click **FLASH** (or **ERASE FLASH** to wipe the chip).
+
+Full guide: **[windows/README.md](windows/README.md)**
+
+### Linux
+
+```bash
+tar -xzf ESP8266-Flasher-Linux-x86_64.tar.gz
+cd ESP8266-Flasher-Linux
+chmod +x ESP8266-Flasher install.sh
+./ESP8266-Flasher
+```
+
+Optional: run `./install.sh` once to install the udev rule, dialout group access and application-menu entry. Full guide: **[linux/README.md](linux/README.md)**
+
+### Android
+
+1. Install `ESP8266-Flasher.apk` on an Android 5.0+ phone that supports USB-OTG.
+2. Connect the board through a USB-OTG adapter and a USB **data** cable.
+3. Pick **Full Program (.bin)** (single merged image) or **Firmware + LittleFS** (separate images), select the USB device, and tap **FLASH**. Tap **ERASE FULL FLASH** to wipe the chip.
+
+Full guide: **[android/README.md](android/README.md)**
+
+---
+
+## One-file full-program flashing
+
+A merged ESP8266 image (firmware + LittleFS in one `.bin`, normally written at `0x000000`) can be flashed without selecting two files:
+
+- **Android:** choose **Full Program (.bin)** mode and pick the merged `.bin`.
+- **Windows / Linux:** click **Select BIN File** and pick the merged `.bin`; it is written at `0x000000` and the full 4 MB image covers both the firmware and filesystem regions.
+- **Windows / Linux project mode:** select the project folder and keep **Full Program** (Firmware.bin + LittleFS/SPIFFS) active to build both from source and flash them.
+
+---
+
+## Features
+
+| Feature | Windows | Linux | Android |
+|---|:---:|:---:|:---:|
+| Build + flash PlatformIO / Arduino projects | Yes | Yes | — |
+| Flash firmware `.bin` / filesystem `.bin` | Yes | Yes | Yes |
+| Single merged Full Program `.bin` | Yes | Yes | Yes |
+| Detect chip, MAC, flash size, flash mode | Yes | Yes | Yes |
+| Full chip erase to blank `0xFF` | Yes | Yes | Yes |
+| Auto baud with fallback | Yes | Yes | Yes |
+| USB-OTG support | — | — | Yes |
+| Light / dark theme, log view | Yes | Yes | Yes |
+
+Supported targets: **ESP8266 / ESP8285** only (ESP32 is not supported).
+Supported USB-UART bridges: CP210x, CH340/CH341, CH9102, FTDI, PL2303, CDC-ACM (and the Android app's vendored UsbSerial stack).
+
+---
+
+## Repository layout
+
+```text
+ESP8266-Flasher/
+├── windows/
+│   ├── README.md          Windows usage guide
+│   └── app/               Python source + PyInstaller build scripts
+├── linux/
+│   ├── README.md          Linux usage guide
+│   ├── app/               Python source + build script
+│   ├── install.sh         Optional installer (menu, PATH, udev, dialout)
+│   ├── 99-esp8266-flasher.rules
+│   └── esp8266-flasher.desktop
+├── android/
+│   ├── README.md          Android usage guide
+│   ├── AndroidManifest.xml, build.ps1, test-core.ps1
+│   ├── src/               Java app + pure-Java ESP8266 protocol core
+│   ├── libs/              okio, stream, UsbSerial jars
+│   ├── res/               Android resources and icons
+│   ├── test/              JVM protocol self-test + ESP8266 simulator
+│   └── tools/             Launcher icon generator
+├── screenshots/           UI screenshots
+├── LICENSE                MIT License
+└── README.md
+```
+
+The release packages ship the bundled offline runtime (`runtime/`) that is too large to keep in the Git repository. The Android release key is also not committed; builds from source generate a local self-signed keystore automatically when none is present.
+
+---
+
+## Credits
+
+- **[Isfat Robin](https://github.com/isfat-robin)** — Windows and Linux flasher, Android app, UI and integration.
+- PlatformIO Core, ESP8266 Arduino core, esptool.py 3.0 and the bundled toolchain components.
+- **felHR85 UsbSerial** by Felipe Herranz (MIT) — Android USB-serial stack (`android/src/com/felhr/`).
+- okio and stream libraries used by UsbSerial on Android (see `android/libs/README.txt`).
+- usb-serial-for-android by Mike Castleman and contributors (MPL-2.0) — included in `android/libs/` for reference, not compiled in the current build.
+
+## License
+
+MIT License — see [LICENSE](LICENSE). Copyright (c) 2026 Isfat Robin.
+Third-party components keep their own licenses (for example `android/src/com/felhr/LICENSE.txt`).
