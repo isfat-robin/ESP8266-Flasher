@@ -1,12 +1,40 @@
-# ESP8266-Flasher
+<p align="center">
+  <img src="assets/icon.png" width="104" alt="ESP8266 Flasher icon">
+</p>
 
-Cross-platform ESP8266 / ESP8285 flashing toolkit — **Windows, Linux and Android** — by **Isfat Robin**.
+<h1 align="center">ESP8266 Flasher</h1>
+
+<p align="center">
+  <strong>Cross-platform ESP8266 / ESP8285 flashing toolkit for Windows, Linux &amp; Android</strong><br>
+  Build and flash PlatformIO / Arduino projects, flash prebuilt BIN images, or erase the whole chip — by <a href="https://github.com/isfat-robin">Isfat Robin</a>.
+</p>
+
+<p align="center">
+  <a href="https://github.com/isfat-robin/ESP8266-Flasher/releases/latest">
+    <img src="https://img.shields.io/github/v/release/isfat-robin/ESP8266-Flasher?style=for-the-badge&label=Release&color=0A84FF" alt="Latest release">
+  </a>
+  <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="MIT License">
+  <img src="https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20Android-2EA44F?style=for-the-badge" alt="Platforms">
+  <img src="https://img.shields.io/badge/Target-ESP8266%20%2F%20ESP8285-E7352C?style=for-the-badge" alt="ESP8266 / ESP8285">
+</p>
+
+<p align="center">
+  <a href="https://github.com/isfat-robin/ESP8266-Flasher/releases/latest/download/ESP8266-Flasher-Portable.exe">
+    <img src="assets/button-windows.svg" width="278" alt="Download for Windows — Portable EXE">
+  </a>
+  <a href="https://github.com/isfat-robin/ESP8266-Flasher/releases/latest/download/ESP8266-Flasher-Linux-x86_64.tar.gz">
+    <img src="assets/button-linux.svg" width="278" alt="Download for Linux — x86_64">
+  </a>
+  <a href="https://github.com/isfat-robin/ESP8266-Flasher/releases/latest/download/ESP8266-Flasher.apk">
+    <img src="assets/button-android.svg" width="278" alt="Download for Android — APK">
+  </a>
+</p>
 
 - **Windows & Linux:** build + flash PlatformIO ESP8266 projects and plain Arduino sketches, or flash pre-built `.bin` files, with one-click **Full Program** flashing and **ERASE FLASH**.
 - **Android:** USB-OTG flasher for pre-built firmware, filesystem, merged full-program `.bin` files, and full chip erase — no PC needed.
 - All desktop builds work offline with the bundled PlatformIO toolchain and esptool.
 
-> **বাংলা সংক্ষিপ্ত:** ESP8266 / ESP8285 বোর্ড ফ্ল্যাশ করার জন্য Windows, Linux ও Android অ্যাপ। Windows/Linux ভার্সনে প্রজেক্ট ফোল্ডার বিল্ড+ফ্ল্যাশ বা `.bin` ফাইল ফ্ল্যাশ করা যায়; Android অ্যাপে USB-OTG দিয়ে রেডি `.bin` ফ্ল্যাশ করা যায়। ডাউনলোডের জন্য নিচের টেবিল বা [Releases](https://github.com/isfat-robin/ESP8266-Flasher/releases) পেজ দেখুন।
+> **বাংলা সংক্ষিপ্ত:** ESP8266 / ESP8285 বোর্ড ফ্ল্যাশ করার জন্য Windows, Linux ও Android অ্যাপ। উপরের Windows / Linux / Android বাটনে ক্লিক করে সরাসরি সর্বশেষ রিলিজ ডাউনলোড করুন। Windows/Linux ভার্সনে প্রজেক্ট ফোল্ডার বিল্ড+ফ্ল্যাশ বা `.bin` ফাইল ফ্ল্যাশ করা যায়; Android অ্যাপে USB-OTG দিয়ে রেডি `.bin` ফ্ল্যাশ করা যায়।
 
 ---
 

@@ -27,6 +27,8 @@ Download **[`ESP8266-Flasher-Portable.exe`](https://github.com/isfat-robin/ESP82
 5. Press the red **ERASE FLASH** button to wipe the whole chip to blank `0xFF` (no project or `.bin` needed).
 
 > Full Program flashing replaces settings, vouchers and web pages on the board. Back up the device first if its firmware offers a backup API (for example `/admin/api/backup`).
+>
+> **Windows SmartScreen:** the portable exe is not code-signed. If Windows shows "Windows protected your PC", click **More info → Run anyway**.
 
 ## Project folder mode
 

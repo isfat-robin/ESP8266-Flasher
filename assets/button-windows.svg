@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="64" viewBox="0 0 320 64" role="img" aria-label="Download for Windows">
+  <defs>
+    <linearGradient id="win-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A84FF"/>
+      <stop offset="1" stop-color="#005A9E"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="64" rx="12" fill="url(#win-bg)"/>
+  <rect x="0.75" y="0.75" width="318.5" height="62.5" rx="11.25" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
+  <g fill="#ffffff">
+    <rect x="20" y="15" width="15" height="15" rx="1.2"/>
+    <rect x="39" y="15" width="15" height="15" rx="1.2"/>
+    <rect x="20" y="34" width="15" height="15" rx="1.2"/>
+    <rect x="39" y="34" width="15" height="15" rx="1.2"/>
+  </g>
+  <text x="80" y="26" fill="#ffffff" fill-opacity="0.72" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.4">DOWNLOAD FOR</text>
+  <text x="80" y="48" fill="#ffffff" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">Windows Portable EXE</text>
+  <path d="M296 24 l8 8 -8 8" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.9"/>
+</svg>
