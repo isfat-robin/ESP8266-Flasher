@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP8266 Flasher — Windows, Linux &amp; Android Firmware Tool</title>
+<meta name="description" content="Free ESP8266 / ESP8285 flasher for Windows, Linux and Android: flash PlatformIO or Arduino projects, BIN files and full chip erase, with CH340 + CP210x drivers.">
+<meta name="keywords" content="ESP8266 flasher, ESP8285 flasher, NodeMCU flasher, esptool GUI, ESP8266 firmware upload, CH340 driver, CP210x driver">
+<meta name="author" content="Isfat Robin">
+<meta name="theme-color" content="#040a14">
+<link rel="canonical" href="https://isfat-robin.github.io/ESP8266-Flasher/">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<!-- Open Graph / social -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ESP8266 Flasher">
+<meta property="og:title" content="ESP8266 Flasher — Windows, Linux &amp; Android">
+<meta property="og:description" content="Cross-platform ESP8266 / ESP8285 flasher: build + flash projects, flash prebuilt BIN files, full chip erase, CH340 + CP210x driver helpers.">
+<meta property="og:url" content="https://isfat-robin.github.io/ESP8266-Flasher/">
+<meta property="og:image" content="https://isfat-robin.github.io/ESP8266-Flasher/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ESP8266 Flasher — Windows, Linux &amp; Android">
+<meta name="twitter:description" content="Flash ESP8266 / ESP8285 firmware from any device: projects, BIN files and full chip erase.">
+<meta name="twitter:image" content="https://isfat-robin.github.io/ESP8266-Flasher/assets/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ESP8266 Flasher",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, Linux, Android",
+  "description": "Cross-platform ESP8266 / ESP8285 flasher. Build and flash PlatformIO or Arduino projects, flash prebuilt BIN files or a merged Full Program image, erase the whole chip, and install CH340 + CP210x USB-serial drivers.",
+  "url": "https://github.com/isfat-robin/ESP8266-Flasher",
+  "downloadUrl": "https://github.com/isfat-robin/ESP8266-Flasher/releases/latest",
+  "codeRepository": "https://github.com/isfat-robin/ESP8266-Flasher",
+  "softwareVersion": "1.1.0",
+  "datePublished": "2026-12-30",
+  "license": "https://opensource.org/license/mit",
+  "author": {"@type": "Person", "name": "Isfat Robin", "url": "https://github.com/isfat-robin"},
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "keywords": "ESP8266 flasher, ESP8285 flasher, NodeMCU flasher, esptool, CH340 driver, CP210x driver"
+}
+</script>
+<style>
+  :root { color-scheme: dark; --bg:#040a14; --panel:#08182c; --line:#16304f; --text:#e6f1fb; --muted:#93a9c0; --cyan:#22d3ee; --green:#4ade80; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.65 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { width: min(1080px, 92vw); margin: 0 auto; }
+  header.hero { background: radial-gradient(900px 420px at 90% 0%, rgba(74,222,128,.16), transparent 60%), radial-gradient(700px 380px at 5% 100%, rgba(13,148,136,.2), transparent 60%), linear-gradient(180deg,#040a14,#06171a); border-bottom: 1px solid var(--line); }
+  nav { display:flex; align-items:center; justify-content:space-between; padding: 18px 0; gap: 16px; flex-wrap: wrap; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; color:var(--text); }
+  .brand img { width: 34px; height: 34px; border-radius: 8px; }
+  nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; flex-wrap:wrap; }
+  nav a { color: var(--muted); font-size:14px; }
+  nav a:hover { color: var(--text); text-decoration:none; }
+  .hero-grid { display:grid; grid-template-columns: 1.2fr .8fr; gap: 36px; align-items:center; padding: 26px 0 54px; }
+  .kicker { display:inline-block; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--green); border:1px solid rgba(74,222,128,.4); border-radius:999px; padding:4px 12px; }
+  h1 { font-size: clamp(32px, 5vw, 52px); line-height:1.08; margin: 16px 0 14px; letter-spacing:-.5px; }
+  h1 span { color: var(--green); }
+  .lead { color: var(--muted); font-size: 18px; max-width: 60ch; }
+  .btns { display:flex; gap:12px; flex-wrap:wrap; margin-top: 22px; }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding: 12px 20px; border-radius: 12px; font-weight: 600; border:1px solid transparent; }
+  .btn:hover { text-decoration:none; }
+  .btn.win { background: linear-gradient(135deg,#0a84ff,#005a9e); color:#fff; }
+  .btn.lin { background: linear-gradient(135deg,#334155,#1f2937); color:#fff; }
+  .btn.and { background: linear-gradient(135deg,#22c55e,#15803d); color:#04140b; }
+  .btn.ghost { border-color: var(--line); color: var(--text); background: rgba(8,24,44,.7); }
+  .shot { background: var(--panel); border:1px solid #1f5b45; border-radius: 18px; padding: 10px; box-shadow: 0 22px 60px rgba(0,0,0,.5); }
+  .shot img { width:100%; display:block; border-radius: 10px; }
+  main { padding: 10px 0 40px; }
+  section { padding: 38px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom:0; }
+  h2 { font-size: clamp(22px, 3vw, 30px); margin: 0 0 8px; }
+  .sub { color: var(--muted); margin: 0 0 22px; }
+  table { width:100%; border-collapse: collapse; background: rgba(8,24,44,.6); border:1px solid var(--line); border-radius: 12px; overflow:hidden; }
+  th, td { padding: 11px 14px; text-align:left; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+  th { color: var(--text); background: rgba(12,34,58,.75); }
+  td { color: var(--muted); }
+  tr:last-child td { border-bottom:0; }
+  .yes { color: var(--green); font-weight:600; }
+  pre { background:#071426; border:1px solid var(--line); border-radius: 12px; padding: 14px 16px; overflow:auto; font: 14px/1.6 Consolas, "SFMono-Regular", Menlo, monospace; color:#cfe6f5; }
+  .faq details { background: rgba(8,24,44,.65); border:1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 10px 0; }
+  .faq summary { cursor:pointer; font-weight:600; }
+  .faq p { margin: 8px 0 0; color: var(--muted); }
+  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 14px; }
+  footer .links { display:flex; gap:18px; flex-wrap:wrap; margin-bottom:8px; }
+  @media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="./"><img src="assets/icon.png" alt=""> ESP8266 Flasher</a>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#screenshots">Screenshots</a></li>
+        <li><a href="#drivers">Drivers</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="https://github.com/isfat-robin/ESP8266-Flasher">GitHub</a></li>
+      </ul>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <span class="kicker">ESP8266 · ESP8285 · Windows · Linux · Android</span>
+        <h1>Flash <span>ESP8266</span> firmware from any device</h1>
+        <p class="lead">ESP8266 Flasher builds and flashes PlatformIO or Arduino projects, writes prebuilt <code>.bin</code> images, flashes a merged Full Program image, erases the whole chip — and ships CH340 + CP210x driver installers.</p>
+        <div class="btns">
+          <a class="btn win" href="https://github.com/isfat-robin/ESP8266-Flasher/releases/latest/download/ESP8266-Flasher-Portable.exe">Windows — Portable EXE</a>
+          <a class="btn lin" href="https://github.com/isfat-robin/ESP8266-Flasher/releases/latest/download/ESP8266-Flasher-Linux-x86_64.tar.gz">Linux — x86_64</a>
+          <a class="btn and" href="https://github.com/isfat-robin/ESP8266-Flasher/releases/latest/download/ESP8266-Flasher.apk">Android — APK</a>
+        </div>
+      </div>
+      <div class="shot">
+        <img src="assets/windows-fullbin.webp" width="900" height="700" alt="ESP8266 Flasher on Windows with a full-program firmware BIN selected">
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="features">
+    <h2>Features</h2>
+    <p class="sub">One app for flashing ESP8266 and ESP8285 boards — no Python or PlatformIO install needed on Windows / Linux.</p>
+    <table>
+      <thead><tr><th>Feature</th><th>Windows</th><th>Linux</th><th>Android</th></tr></thead>
+      <tbody>
+        <tr><td>Build + flash PlatformIO / Arduino projects</td><td class="yes">Yes</td><td class="yes">Yes</td><td>—</td></tr>
+        <tr><td>Flash firmware <code>.bin</code> / filesystem <code>.bin</code></td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><td>Single merged Full Program <code>.bin</code></td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><td>Detect chip, MAC, flash size, flash mode</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><td>Full chip erase to blank <code>0xFF</code></td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><td>Auto baud with fallback</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><td>USB-OTG support</td><td>—</td><td>—</td><td class="yes">Yes</td></tr>
+        <tr><td>CH340 + CP210x driver helper</td><td><code>install-drivers.bat</code></td><td><code>install-drivers.sh</code></td><td class="yes">Built-in</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:14px">Supported USB-UART bridges: CP210x, CH340/CH341, CH9102, FTDI, PL2303, CDC-ACM. Targets: <strong>ESP8266 / ESP8285 only</strong> (ESP32 is not supported).</p>
+  </section>
+
+  <section id="screenshots">
+    <h2>Screenshots</h2>
+    <p class="sub">The Windows desktop app with a full-program image selected and in project mode.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px">
+      <div class="shot"><img src="assets/windows-fullbin.webp" width="900" height="700" loading="lazy" alt="ESP8266 Flasher Windows app with FAMHOTSPOT full program BIN selected"><p style="color:var(--muted);font-size:13px;margin:8px 4px 0">Select BIN File — full program image</p></div>
+      <div class="shot"><img src="assets/windows-project.webp" width="900" height="700" loading="lazy" alt="ESP8266 Flasher Windows app in PlatformIO project mode"><p style="color:var(--muted);font-size:13px;margin:8px 4px 0">Project mode — build + flash</p></div>
+    </div>
+  </section>
+
+  <section id="drivers">
+    <h2>CH340 + CP210x drivers</h2>
+    <p class="sub">If Windows or Linux does not show a COM / serial port, run the one-click installer — both chips are handled automatically.</p>
+    <pre><code>Windows: drivers\install-drivers.bat        (double-click, accepts UAC)
+Linux:   sudo ./drivers/install-drivers.sh  (ch341 + cp210x modules, udev, dialout)</code></pre>
+    <p>Full guide, manual links and troubleshooting: <a href="https://github.com/isfat-robin/ESP8266-Flasher/blob/main/drivers/README.md">drivers/README.md</a>.</p>
+  </section>
+
+  <section id="faq" class="faq">
+    <h2>Frequently asked questions</h2>
+    <details open>
+      <summary>Does ESP8266 Flasher work without installing Python or PlatformIO?</summary>
+      <p>Yes. The Windows portable EXE and Linux tarball bundle the runtime and offline toolchain. Project mode needs the project's PlatformIO dependencies available or an internet connection for the first build; BIN-file flashing works fully offline.</p>
+    </details>
+    <details>
+      <summary>Which boards are supported?</summary>
+      <p>ESP8266 and ESP8285 boards such as NodeMCU, Wemos D1 mini and ESP-12 modules. ESP32 is not supported.</p>
+    </details>
+    <details>
+      <summary>My board is not detected — what should I check?</summary>
+      <p>Use a USB <strong>data</strong> cable, install the CP210x + CH340 drivers with the helper scripts, press Refresh, close serial monitors, and hold FLASH/BOOT + tap RST to enter bootloader mode if the firmware is stuck.</p>
+    </details>
+    <details>
+      <summary>Is it free?</summary>
+      <p>Yes, MIT License. Source and releases are on GitHub.</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://github.com/isfat-robin/ESP8266-Flasher">GitHub repository</a>
+      <a href="https://github.com/isfat-robin/ESP8266-Flasher/releases">Releases</a>
+      <a href="https://github.com/isfat-robin/ESP8266-Flasher/blob/main/drivers/README.md">Driver installer</a>
+      <a href="https://github.com/isfat-robin/ESP8266-Captive-Portal-Voucher-Hotspot">FAMHOTSPOT firmware</a>
+      <a href="https://github.com/isfat-robin">Isfat Robin</a>
+    </div>
+    <p>MIT License © 2026 Isfat Robin · ESP8266 and ESP8285 are trademarks of Espressif Systems.</p>
+  </div>
+</footer>
+</body>
+</html>

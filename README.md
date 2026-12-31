@@ -36,13 +36,21 @@
 
 > **বাংলা সংক্ষিপ্ত:** ESP8266 / ESP8285 বোর্ড ফ্ল্যাশ করার জন্য Windows, Linux ও Android অ্যাপ। উপরের Windows / Linux / Android বাটনে ক্লিক করে সরাসরি সর্বশেষ রিলিজ ডাউনলোড করুন। Windows/Linux ভার্সনে প্রজেক্ট ফোল্ডার বিল্ড+ফ্ল্যাশ বা `.bin` ফাইল ফ্ল্যাশ করা যায়; Android অ্যাপে USB-OTG দিয়ে রেডি `.bin` ফ্ল্যাশ করা যায়।
 
+<p align="center">
+  <a href="https://isfat-robin.github.io/ESP8266-Flasher/"><strong>Project website</strong></a> ·
+  <a href="#features">Features</a> ·
+  <a href="#usb-serial-drivers-ch340--cp210x">Drivers</a> ·
+  <a href="#faq">FAQ</a> ·
+  <a href="https://github.com/isfat-robin/ESP8266-Captive-Portal-Voucher-Hotspot">FAMHOTSPOT firmware</a>
+</p>
+
 ---
 
 ## Screenshots
 
 | Project folder mode (Windows) | Single BIN / full image (Windows) |
 |---|---|
-| ![Windows project mode](screenshots/windows-project.png) | ![Windows single BIN mode](screenshots/windows-fullbin.png) |
+| <img src="docs/assets/windows-project.webp" alt="ESP8266 Flasher on Windows in PlatformIO project mode — build and flash an ESP8266 project"> | <img src="docs/assets/windows-fullbin.webp" alt="ESP8266 Flasher on Windows with a merged full-program BIN file selected and COM port detected"> |
 
 ---
 
@@ -184,12 +192,35 @@ ESP8266-Flasher/
 │   ├── README.md          driver installation, verification & troubleshooting
 │   ├── install-drivers.bat  Windows one-click installer (CH340 + CP210x)
 │   └── install-drivers.sh   Linux module + udev + permission setup
+├── docs/                  GitHub Pages website (index.html, sitemap.xml, og image, screenshots)
 ├── screenshots/           UI screenshots
 ├── LICENSE                MIT License
 └── README.md
 ```
 
 The release packages ship the bundled offline runtime (`runtime/`) that is too large to keep in the Git repository. The Android release key is also not committed; builds from source generate a local self-signed keystore automatically when none is present.
+
+---
+
+## FAQ
+
+**What is ESP8266 Flasher?**
+ESP8266 Flasher is a free, cross-platform **ESP8266 / ESP8285 firmware flasher** for Windows, Linux and Android. It builds and flashes PlatformIO or Arduino projects, writes prebuilt `.bin` files (firmware, LittleFS/SPIFFS or a merged Full Program image) and can erase the whole chip.
+
+**Do I need Python or PlatformIO installed?**
+No. The Windows portable EXE and Linux tarball bundle the offline runtime. BIN-file flashing works fully offline; building a project from source uses the bundled PlatformIO toolchain.
+
+**Which chips and USB-serial adapters are supported?**
+ESP8266 and ESP8285 boards only (ESP32 is not supported). Supported USB-UART bridges include CP210x, CH340/CH341, CH9102, FTDI, PL2303 and CDC-ACM. Windows and Linux driver installers for CH340 + CP210x are in [`drivers/`](drivers/README.md).
+
+**Can I flash without a PC?**
+Yes — the Android app flashes `.bin` files (firmware, filesystem and merged Full Program) over USB-OTG on Android 5.0+. Building a project from source requires Windows or Linux.
+
+**My board is not detected — what should I check?**
+Use a USB **data** cable, install the CP210x + CH340 drivers, press **Refresh**, close any serial monitor using the port, and hold **FLASH/BOOT (GPIO0)** while tapping **RST** if the firmware is stuck. See the [drivers guide](drivers/README.md) and [Troubleshooting](linux/README.md) sections in the platform guides.
+
+**Is ESP8266 Flasher free and open source?**
+Yes, MIT License — source code and releases are on GitHub.
 
 ---
 
